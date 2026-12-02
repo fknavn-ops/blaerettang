@@ -1,0 +1,214 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b241e"><title>Blæret Tang – Hav</title><link rel="icon" href="logo.png">
+<meta property="og:title" content="Blæret Tang – Bliv en del af den blærede klub">
+<meta property="og:description" content="Nyt fra havet, sæsonens tang og gode idéer til køkkenet – direkte i din indbakke.">
+<meta property="og:image" content="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#eaf6f1;--muted:#c3e0d9;--olive:#a3cf1f;--red:#c42b1e;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#04191b}
+body{margin:0;min-height:100svh;font-family:Roboto,sans-serif;color:var(--ink);overflow-x:hidden;position:relative;
+ background:linear-gradient(180deg,#2c9a96 0%,#16717a 16%,#0c4d5a 38%,#07323a 62%,#04191b 100%) fixed}
+.layer{position:fixed;left:0;right:0;pointer-events:none;z-index:0}
+
+/* surface glow */
+.glow{top:0;height:55vh;background:radial-gradient(90% 100% at 50% -10%,rgba(210,255,240,.55),rgba(210,255,240,0) 70%);animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.7}}
+
+/* sun rays */
+.rays{top:-5vh;height:85vh;overflow:hidden;mix-blend-mode:screen}
+.rays i{position:absolute;top:-10%;height:120%;width:16vw;min-width:70px;transform-origin:50% 0;
+ background:linear-gradient(180deg,rgba(235,255,240,.55),rgba(235,255,240,.12) 55%,transparent 90%);filter:blur(10px);animation:ray 9s ease-in-out infinite}
+.rays i:nth-child(1){left:2%;transform:rotate(16deg);animation-delay:-1s}
+.rays i:nth-child(2){left:24%;transform:rotate(12deg);width:10vw;animation-delay:-4s;animation-duration:12s}
+.rays i:nth-child(3){left:48%;transform:rotate(15deg);animation-delay:-2s;animation-duration:10s}
+.rays i:nth-child(4){left:70%;transform:rotate(11deg);width:12vw;animation-delay:-6s;animation-duration:13s}
+.rays i:nth-child(5){left:90%;transform:rotate(14deg);animation-delay:-3s}
+@keyframes ray{0%,100%{opacity:.25;translate:0}50%{opacity:.85;translate:3vw}}
+
+/* caustics */
+.caustics{top:0;height:62vh;mix-blend-mode:screen;opacity:.36;
+ -webkit-mask-image:linear-gradient(#000 5%,transparent 75%);mask-image:linear-gradient(#000 5%,transparent 75%)}
+.caustics::before,.caustics::after{content:"";position:absolute;inset:0;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011 .017' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 1 0 0'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .85 0 0 0 0 1 0 0 0 0 .95 3.2 0 0 0 -1.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+ background-size:420px 420px;animation:cm 33s linear infinite}
+.caustics::after{background-size:300px 300px;opacity:.8;animation:cm2 24s linear infinite}
+@keyframes cm{from{background-position:0 0}to{background-position:420px 420px}}@keyframes cm2{from{background-position:0 0}to{background-position:-300px 300px}}
+
+/* floating particles + bubbles + fish */
+.parts{inset:0;overflow:hidden}
+.parts .p{position:absolute;border-radius:50%;background:rgba(235,255,250,.55);animation:float ease-in-out infinite}
+@keyframes float{from{transform:translate(0,0)}to{transform:translate(30px,-60px)}}
+.parts .b{position:absolute;bottom:-40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);
+ background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75) 0 12%,rgba(255,255,255,.12) 30%,rgba(190,255,240,.06) 70%);animation:brise linear infinite}
+@keyframes brise{0%{transform:translate(0,0) scale(.8);opacity:0}8%{opacity:1}25%{transform:translate(10px,-28vh) scale(.95)}50%{transform:translate(-9px,-58vh) scale(1.05)}75%{transform:translate(8px,-88vh) scale(1.1)}100%{transform:translate(-4px,-118vh) scale(1.15);opacity:.4}}
+.fish{position:absolute;left:0;fill:#bfeee0;opacity:.22;animation:swim linear infinite}
+.fish svg{display:block;scale:-1 1;animation:bobf 3s ease-in-out infinite}
+@keyframes swim{from{transform:translateX(-80px)}to{transform:translateX(calc(100vw + 80px))}}
+@keyframes bobf{50%{transform:translateY(-8px)}}
+
+/* seabed */
+.floor{bottom:0;height:300px}
+.floor svg{position:absolute;bottom:0;transform-origin:50% 100%}
+.kelp{animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+.far{fill:#0f4f47;opacity:.55;filter:blur(1.5px)}
+.mid{fill:#0b3a2f}
+.near{fill:#04140f}
+.sand{position:absolute;left:0;bottom:0;width:100%;height:60px}
+
+/* label */
+.wrap{position:relative;z-index:2;max-width:460px;margin:0 auto;padding:34px 22px calc(150px + env(safe-area-inset-bottom));text-align:center}
+.label{position:relative;width:150px;height:150px;margin:0 auto 24px;animation:in 1s var(--ease) both .1s}
+.label .in{width:100%;height:100%;border-radius:26px;overflow:hidden;border:2px solid rgba(255,255,255,.25);box-shadow:0 0 0 10px rgba(163,207,31,.08),0 0 60px rgba(163,207,31,.25),0 20px 40px rgba(0,0,0,.4);animation:bob 5s ease-in-out infinite}
+.label img{width:100%;height:100%;display:block}
+@keyframes bob{50%{transform:translateY(-8px) rotate(1.5deg)}}
+@keyframes in{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+h1{font-family:'Roboto Slab',serif;font-weight:800;font-size:clamp(2rem,9vw,2.5rem);line-height:1.08;margin:0 0 12px;animation:up .8s var(--ease) both .4s}
+h1 span{color:var(--olive)}
+.lead{margin:0 auto 26px;max-width:340px;color:var(--muted);line-height:1.5;font-size:1.04rem;animation:up .8s var(--ease) both .5s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.card{text-align:left;padding:24px 20px 20px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 60px -24px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12);animation:up .9s var(--ease) both .65s}
+form{display:grid;gap:14px}
+.field{position:relative}
+.field input{width:100%;font:inherit;font-size:1.05rem;color:#fff;padding:24px 16px 9px;background:rgba(5,20,16,.45);border:1.5px solid rgba(255,255,255,.16);border-radius:15px;appearance:none;transition:.25s}
+.field label{position:absolute;left:17px;top:18px;color:var(--muted);pointer-events:none;transform-origin:left top;transition:transform .25s var(--ease),color .25s}
+.field input:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 5px rgba(163,207,31,.18);background:rgba(5,20,16,.65)}
+.field input:focus+label,.field input:not(:placeholder-shown)+label{transform:translateY(-11px) scale(.76);color:var(--olive);font-weight:500}
+.field.err input{border-color:#ff8a7a;box-shadow:0 0 0 5px rgba(255,138,122,.15)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:.85rem;line-height:1.45;color:var(--muted);cursor:pointer}
+.consent input{position:absolute;opacity:0}
+.box{flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid rgba(255,255,255,.3);background:rgba(5,20,16,.45);display:grid;place-items:center;transition:.25s var(--ease);margin-top:1px}
+.box svg{width:14px;height:14px;stroke:#0b241e;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .3s var(--ease) .05s}
+.consent input:checked+.box{background:var(--olive);border-color:var(--olive)}.consent input:checked+.box svg{stroke-dashoffset:0}
+.consent.err .box{border-color:#ff8a7a}
+button{position:relative;overflow:hidden;font:inherit;font-weight:700;font-size:1.12rem;color:#0b241e;border:0;cursor:pointer;padding:18px;border-radius:16px;background:linear-gradient(180deg,#b6e02f,var(--olive));box-shadow:0 0 0 0 rgba(163,207,31,.5),0 12px 30px -8px rgba(163,207,31,.55);display:flex;justify-content:center;align-items:center;gap:10px;transition:.25s var(--ease);animation:pulse 2.8s ease-in-out infinite 2s}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(163,207,31,.4),0 12px 30px -8px rgba(163,207,31,.55)}50%{box-shadow:0 0 0 10px rgba(163,207,31,0),0 12px 30px -8px rgba(163,207,31,.55)}}
+button:active{transform:scale(.97)}
+button svg{width:20px;height:20px;stroke:#0b241e;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.spin{width:20px;height:20px;border:3px solid rgba(11,36,30,.3);border-top-color:#0b241e;border-radius:50%;animation:rot .7s linear infinite;display:none}
+button.loading .spin{display:block}button.loading svg,button.loading .t{display:none}@keyframes rot{to{transform:rotate(1turn)}}
+.msg{min-height:1.2em;margin:0;text-align:center;color:#ff9d8f;font-size:.9rem}
+.fine{margin:20px 0 0;font-size:.78rem;color:#7fa391}
+.done{display:none;text-align:center;padding:20px 6px 10px}
+body.ok .form-part{display:none}body.ok .done{display:block;animation:up .8s var(--ease) both}
+.tick{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:var(--olive);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(163,207,31,.15),0 0 40px rgba(163,207,31,.4)}
+.tick svg{width:42px;height:42px;stroke:#0b241e;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:draw .6s var(--ease) forwards .3s}@keyframes draw{to{stroke-dashoffset:0}}
+.done h2{font-family:'Roboto Slab',serif;font-size:1.9rem;margin:0 0 8px}.done p{margin:0;color:var(--muted);line-height:1.5}
+
+.label .in{box-shadow:0 0 0 8px rgba(180,255,230,.08),0 0 60px rgba(190,255,230,.25),0 20px 40px rgba(0,0,0,.4)}
+.card{background:rgba(5,32,38,.38);border-color:rgba(190,255,240,.2)}
+.field input,.box{background:rgba(2,18,22,.5)}
+</style></head><body>
+<div class="layer glow"></div>
+<div class="layer rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="layer caustics" aria-hidden="true"></div>
+<div class="layer parts" id="parts" aria-hidden="true">
+  <div class="fish" style="top:46%;animation-duration:46s;animation-delay:-8s"><svg width="40" height="18" viewBox="0 0 52 20"><path d="M0 10C10 0 26 0 40 10 26 20 10 20 0 10zM40 10L52 2v16z"/></svg></div>
+  <div class="fish" style="top:50%;left:-30px;animation-duration:46s;animation-delay:-6.5s;scale:.8"><svg width="40" height="18" viewBox="0 0 52 20"><path d="M0 10C10 0 26 0 40 10 26 20 10 20 0 10zM40 10L52 2v16z"/></svg></div>
+  <div class="fish" style="top:44%;left:-60px;animation-duration:46s;animation-delay:-7.2s;scale:.65"><svg width="40" height="18" viewBox="0 0 52 20"><path d="M0 10C10 0 26 0 40 10 26 20 10 20 0 10zM40 10L52 2v16z"/></svg></div>
+  <div class="fish" style="top:72%;animation-duration:64s;animation-delay:-30s;scale:1.4;opacity:.14"><svg width="40" height="18" viewBox="0 0 52 20"><path d="M0 10C10 0 26 0 40 10 26 20 10 20 0 10zM40 10L52 2v16z"/></svg></div>
+</div>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <symbol id="frond" viewBox="0 0 120 280">
+  <path d="M60 280C58 220 66 170 58 120 52 80 62 40 58 6L64 6C70 40 60 82 66 122 74 172 66 222 70 280Z"/>
+  <path d="M62 205C40 188 28 162 22 130L28 128C36 158 48 180 64 192Z"/>
+  <path d="M64 172C86 156 98 130 102 100L96 98C92 126 82 148 62 160Z"/>
+  <path d="M60 122C44 106 36 86 34 60L40 60C44 84 52 102 62 112Z"/>
+  <path d="M62 92C78 80 86 58 88 36L82 36C80 58 72 74 60 82Z"/>
+  <ellipse cx="25" cy="126" rx="6" ry="9"/><ellipse cx="99" cy="96" rx="6" ry="9"/><ellipse cx="37" cy="56" rx="5" ry="8"/>
+  <ellipse cx="85" cy="32" rx="5" ry="8"/><ellipse cx="61" cy="6" rx="5" ry="8"/>
+  <ellipse cx="60" cy="150" rx="8" ry="12"/><ellipse cx="64" cy="232" rx="8" ry="12"/><ellipse cx="60" cy="86" rx="6" ry="10"/>
+ </symbol></defs></svg>
+<div class="layer floor" aria-hidden="true">
+  <svg class="kelp far"  style="left:-2%;width:110px;height:230px;animation-duration:9s"><use href="#frond"/></svg>
+  <svg class="kelp far"  style="left:70%;width:100px;height:210px;animation-duration:10s;animation-delay:-3s"><use href="#frond"/></svg>
+  <svg class="kelp mid"  style="left:6%;width:96px;height:200px;animation-duration:7s;animation-delay:-2s"><use href="#frond"/></svg>
+  <svg class="kelp mid"  style="right:2%;width:104px;height:220px;animation-duration:8s;animation-delay:-4s"><use href="#frond"/></svg>
+  <svg class="kelp near" style="left:-4%;width:120px;height:170px;animation-duration:6s"><use href="#frond"/></svg>
+  <svg class="kelp near" style="left:84%;width:130px;height:185px;animation-duration:6.5s;animation-delay:-1.5s"><use href="#frond"/></svg>
+  <svg class="kelp near" style="left:30%;width:70px;height:110px;animation-duration:5.5s;animation-delay:-3s;opacity:.9"><use href="#frond"/></svg>
+  <svg class="sand" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 60V28C60 14 120 36 190 24S330 10 400 26V60Z" fill="#0b1c17"/><path d="M0 60V42C70 32 140 50 220 40S350 30 400 42V60Z" fill="#050f0c"/></svg>
+</div>
+
+<svg id="shark" viewBox="0 0 340 142" aria-hidden="true" style="position:fixed;left:0;top:0;z-index:6;display:none;pointer-events:none;filter:drop-shadow(0 16px 20px rgba(0,0,0,.45))">
+ <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3f4b"/><stop offset=".58" stop-color="#52666f"/><stop offset=".6" stop-color="#d5e0e2"/><stop offset="1" stop-color="#f1f6f6"/></linearGradient></defs>
+ <g id="sbody">
+ <path fill="url(#sg)" d="M338 80C316 52 268 40 218 42L214 40C212 24 204 10 190 0C186 20 178 34 168 46C128 52 80 58 36 68L6 26C16 48 22 62 26 76C22 90 16 106 6 128L40 94C92 98 150 102 196 100C192 114 184 128 170 140C190 130 206 118 214 100C250 98 296 96 322 90Z"/>
+ <path d="M322 90C328 86 334 83 338 80" fill="none" stroke="#1b252c" stroke-width="2"/>
+ <path d="M300 83 L338 80 L324 91Z" fill="#101a20" opacity=".9"/>
+ <path d="M304 83l4 7 4-8 4 7 4-8 4 7 4-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+ <circle cx="296" cy="66" r="4.2" fill="#0b1217"/><circle cx="297.2" cy="64.8" r="1.2" fill="#fff"/>
+ <g fill="none" stroke="#25323a" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M250 58q-4 12 0 24"/><path d="M259 57q-4 13 0 26"/><path d="M268 56q-4 14 0 28"/></g>
+ </g></svg>
+<main class="wrap">
+  <div class="label"><div class="in"><img src="logo.png" alt="Blæret Tang"></div></div>
+  <h1>Bliv en del af den <span>blærede</span> klub</h1>
+  <p class="lead">Nyt fra havet, sæsonens tang og gode idéer til køkkenet – direkte i din indbakke.</p>
+  <section class="card">
+    <div class="form-part">
+      <form id="f" novalidate>
+        <div class="field"><input id="fn" type="text" placeholder=" " autocomplete="given-name"><label for="fn">Fornavn</label></div>
+        <div class="field" id="ef"><input id="em" type="email" inputmode="email" placeholder=" " autocomplete="email"><label for="em">E-mail</label></div>
+        <label class="consent" id="cc"><input id="ch" type="checkbox"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></span><span>Ja tak, jeg vil gerne modtage nyhedsbreve fra Blæret Tang. Du kan altid afmelde dig igen.</span></label>
+        <button id="b" type="submit"><span class="t">Tilmeld mig</span><span class="spin"></span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="msg" id="msg" role="alert"></p>
+      </form>
+    </div>
+    <div class="done"><div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Mums – du er med!</h2><p>Hajen tog formularen, vi tager det herfra.<br>Næste nyhedsbrev lander i din indbakke. 🌊</p></div>
+  </section>
+  <p class="fine">Håndhøstet tang fra det friske danske hav</p>
+</main>
+
+<script>
+/* Shark eats the form, then reveals the success message */
+window.onSignupOk=()=>new Promise(res=>{
+  const card=document.querySelector(".card"), shark=document.getElementById("shark"), body=document.body;
+  const reveal=()=>{body.classList.add("ok");card.style.clipPath="none";
+    card.animate([{opacity:0,transform:"scale(.9) translateY(14px)"},{opacity:1,transform:"none"}],{duration:700,easing:"cubic-bezier(.22,1,.36,1)"});res()};
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return reveal();
+  card.scrollIntoView({block:"center",behavior:"instant"});
+  setTimeout(()=>{
+    const R=card.getBoundingClientRect(), W=Math.min(440,innerWidth*1.02), H=W*142/340, vw=innerWidth;
+    Object.assign(shark.style,{display:"block",width:W+"px",height:H+"px",top:(R.top+R.height/2-H/2)+"px"});
+    const T=3400, ease=t=>.5-Math.cos(Math.PI*t)/2, mix=["#a3cf1f","#0d3a42","#c3e0d9","#ffffff","#2a7d77"];
+    let t0=null,lastCrumb=0,lastBub=0;
+    const fx=(x,y,cls)=>{const e=document.createElement("i");document.body.appendChild(e);return e};
+    const crumb=(x,y)=>{const e=fx(),s=6+Math.random()*12;Object.assign(e.style,{position:"fixed",left:x+"px",top:y+"px",width:s+"px",height:s*.7+"px",borderRadius:"3px",background:mix[Math.random()*mix.length|0],zIndex:5,pointerEvents:"none"});
+      e.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${60+Math.random()*160}px,${-80+Math.random()*190}px) rotate(${Math.random()*540}deg)`,opacity:0}],{duration:900+Math.random()*500,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=()=>e.remove()};
+    const bub=(x,y)=>{const e=fx(),s=6+Math.random()*14;Object.assign(e.style,{position:"fixed",left:x+"px",top:y+"px",width:s+"px",height:s+"px",borderRadius:"50%",border:"1.5px solid rgba(255,255,255,.6)",background:"radial-gradient(circle at 30% 28%,rgba(255,255,255,.7),rgba(255,255,255,.08))",zIndex:5,pointerEvents:"none"});
+      e.animate([{transform:"translate(0,0)",opacity:1},{transform:`translate(${-20+Math.random()*40}px,-${90+Math.random()*120}px)`,opacity:0}],{duration:1300,easing:"ease-out"}).onfinish=()=>e.remove()};
+    const frame=ts=>{
+      if(t0===null)t0=ts; const el=ts-t0, p=Math.min(1,el/T), A=800, B=1700, C=T-A-B, h0=-W*.015, c0=R.left, c1=R.right+12, h1=vw+W*.985+30;
+      const head = el<A ? h0+(c0-h0)*(1-Math.pow(1-el/A,2)) : el<A+B ? c0+(c1-c0)*((el-A)/B) : c1+(h1-c1)*Math.pow(Math.min(1,(el-A-B)/C),2), x=head-W*.985;
+      shark.style.transform=`translateX(${x}px) translateY(${Math.sin(p*14)*6}px) rotate(${Math.sin(p*18)*1.6}deg)`;
+      const edge=head-R.left;
+      if(edge>0){
+        if(edge>=R.width) card.style.clipPath="inset(0 0 0 100%)";
+        else{const n=Math.max(6,Math.round(R.height/24)),pts=[`${edge}px 0`];
+          for(let i=1;i<n;i++)pts.push(`${edge+(i%2?16:0)}px ${R.height*i/n}px`);
+          pts.push(`${edge}px ${R.height}px`,`${R.width}px ${R.height}px`,`${R.width}px 0`);card.style.clipPath=`polygon(${pts.join(",")})`;
+          if(ts-lastCrumb>45){lastCrumb=ts;crumb(head+4,R.top+Math.random()*R.height);crumb(head+4,R.top+Math.random()*R.height)}}
+        card.style.translate=`${Math.sin(ts/28)*2}px 0`;
+      }
+      if(ts-lastBub>90){lastBub=ts;bub(x+W*.12,R.top+R.height/2-H/2+H*(.4+Math.random()*.4))}
+      if(p<1)requestAnimationFrame(frame);
+      else{shark.style.display="none";card.style.translate="";reveal()}
+    };
+    requestAnimationFrame(frame);
+  },350);
+});
+
+</script>
+<script src="app.js"></script>
+
+<script>
+(()=>{const P=document.getElementById("parts"),r=(a,b)=>a+Math.random()*(b-a);
+ for(let i=0;i<34;i++){const e=document.createElement("i");e.className="p";const s=r(1.5,3.5);
+  Object.assign(e.style,{left:r(0,100)+"%",top:r(0,100)+"%",width:s+"px",height:s+"px",opacity:r(.2,.7),animationDuration:r(14,34)+"s",animationDelay:-r(0,30)+"s",animationDirection:"alternate"});P.appendChild(e)}
+ [[8,16],[12,12],[9,15]].forEach(([w,d],k)=>{});
+ for(let i=0;i<14;i++){const e=document.createElement("i");e.className="b";const s=r(7,26);
+  Object.assign(e.style,{left:r(2,96)+"%",width:s+"px",height:s+"px",animationDuration:r(10,20)+"s",animationDelay:-r(0,20)+"s"});P.appendChild(e)}
+})();
+</script></body></html>
